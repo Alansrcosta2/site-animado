@@ -2,6 +2,8 @@
 
 Landing page conceitual de energia solar com hero 3D procedural, animações de scroll e direção de arte dark premium.
 
+**Demo online:** <https://alansrcosta2.github.io/site-animado/>
+
 > **Demo de portfólio.** A SOLARIS é uma marca fictícia. Valores, economia e prazos são ilustrativos. O formulário não envia dados.
 
 ## O que está pronto
@@ -121,9 +123,11 @@ O projeto não possui suíte de testes automatizados. A inspeção visual e o te
 
 ## Deploy
 
+Publicado em GitHub Pages: <https://alansrcosta2.github.io/site-animado/>.
+
 É um site estático: basta publicar a pasta em GitHub Pages, Netlify, Vercel ou qualquer host estático. Todos os caminhos são relativos, então funciona em subdiretório.
 
-Se for publicar, ajuste `og:image` no `<head>` para uma URL absoluta, porque prévias sociais não resolvem caminhos relativos de forma confiável.
+A `canonical` e o `og:image` já apontam para a URL pública do GitHub Pages. Se o demo mudar de domínio, atualize essas URLs no `<head>`.
 
 ## Créditos e licenças
 
