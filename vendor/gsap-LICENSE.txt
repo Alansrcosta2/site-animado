@@ -1,0 +1,11 @@
+GSAP 3.12.5 — https://gsap.com
+Copyright © GreenSock. All rights reserved.
+
+Licensed under the GSAP Standard "No Charge" License:
+https://gsap.com/standard-license/
+
+Resumo: o GSAP pode ser usado sem custo em sites e aplicações comerciais
+ou não comerciais, desde que os usuários finais não paguem uma taxa para
+acessar o produto. Use por sua conta e risco; nenhuma garantia é oferecida.
+
+O aviso de licença original também está no topo de gsap.min.js.

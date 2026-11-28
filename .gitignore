@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+.pnpm-store/
+.yarn/
+
+# Builds e caches
+dist/
+build/
+.cache/
+.parcel-cache/
+.vercel/
+
+# Logs e ambiente
+*.log
+.env
+.env.*
+!.env.example
+
+# Editores e sistema
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporários
+*.tmp
+*.swp
+*~
