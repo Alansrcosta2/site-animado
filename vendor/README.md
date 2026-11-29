@@ -15,7 +15,7 @@ GSAP **não é MIT**. O uso é regido pela [GSAP Standard License](https://gsap.
 
 | Arquivo | Versão | Origem | Licença |
 | --- | --- | --- | --- |
-| `three.module.js` | r160 | <https://unpkg.com/three@0.160.0/build/three.module.js> | MIT |
+| `three.module.js` | r160 (minificado) | <https://unpkg.com/three@0.160.0/build/three.module.min.js> | MIT |
 | `addons/controls/OrbitControls.js` | r160 | <https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js> | MIT |
 | `addons/environments/RoomEnvironment.js` | r160 | <https://unpkg.com/three@0.160.0/examples/jsm/environments/RoomEnvironment.js> | MIT |
 | `addons/geometries/RoundedBoxGeometry.js` | r160 | <https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js> | MIT |
@@ -37,11 +37,11 @@ O texto da licença MIT está em `three-LICENSE.txt`.
 </script>
 ```
 
-Os addons importam `three` pelo nome, então o import map precisa estar presente antes de `main.js`.
+Os addons importam `three` pelo nome, então o import map precisa estar presente antes de `main.js` e `scene.js`.
 
 ## Atualização
 
-1. Baixe a mesma versão de `three.module.js` e dos addons usados.
-2. Substitua os arquivos em `vendor/` mantendo os caminhos.
+1. Baixe a mesma versão do build minificado (`three.module.min.js` no pacote oficial) e dos addons usados.
+2. Substitua os arquivos em `vendor/` mantendo os caminhos. O build minificado fica salvo como `three.module.js` para manter o caminho estável.
 3. Atualize as versões nesta página e no `README.md`, se necessário.
 4. Rode a checagem de sintaxe e teste o site no navegador.

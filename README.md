@@ -9,11 +9,13 @@ Landing page conceitual de energia solar com hero 3D procedural, animações de 
 ## O que está pronto
 
 - Hero com painel solar 3D construído em código, sem modelo externo.
+- Three.js carregado sob demanda depois da interface, em build minificado, para não bloquear a primeira pintura.
 - GSAP + ScrollTrigger: entrada do hero, revelações por seção, contadores, barras e linha do tempo.
 - Navegação com link ativo, menu mobile acessível, foco preso e fechamento com `Esc`.
 - Estados de `prefers-reduced-motion`, fallback para falha de WebGL e menu funcional sem JavaScript.
 - Layout responsivo; efeitos de hover apenas em ponteiro fino.
 - Renderização pausada quando o canvas sai da tela ou a aba fica oculta.
+- Cena mais leve no toque: sem antialias/sombras, pixel ratio 1.5 e limite de 30 fps; no desktop, 60 fps.
 - Bibliotecas e fontes servidas localmente, sem CDN e sem `node_modules`.
 
 ## Rodar localmente
@@ -40,6 +42,8 @@ site-animado/
 ├── index.html
 ├── style.css
 ├── main.js
+├── scene.js
+├── scene-fallback.js
 ├── assets/
 │   ├── fonts/
 │   │   ├── space-grotesk-latin.woff2
@@ -74,11 +78,12 @@ site-animado/
 
 ### Cena 3D
 
-- `main.js` cria renderer, câmera, ambiente de estúdio (`RoomEnvironment` + PMREM), plataforma, painel, sol, partículas e sombra de contato.
-- As texturas das células, da grade da plataforma, do brilho e da sombra são desenhadas em `<canvas>`.
+- `main.js` cuida da interface e carrega `scene.js` depois da primeira pintura, via `requestIdleCallback` (com fallback para `setTimeout`). O Three.js não bloqueia mais o hero.
+- `scene.js` cria renderer, câmera, ambiente de estúdio (`RoomEnvironment` + PMREM), plataforma, painel, sol, partículas e sombra de contato.
+- As texturas das células, da grade da plataforma, do brilho e da sombra são desenhadas em `<canvas>`, em resoluções reduzidas.
 - `OrbitControls` só é criado em dispositivos com ponteiro fino. No toque, a cena tem rotação automática suave e `touch-action: pan-y`.
-- O canvas pausa quando sai da tela ou quando a aba fica oculta. O pixel ratio é limitado a 2.
-- Se o WebGL falhar, a cena é substituída pela imagem de referência. Sem JavaScript, o `<noscript>` também mostra a imagem.
+- O canvas pausa quando sai da tela ou quando a aba fica oculta. No desktop, o pixel ratio é limitado a 2 e a cena roda a 60 fps; no toque, 1.5 e 30 fps, sem antialias nem sombras.
+- Se o WebGL falhar, `scene-fallback.js` substitui a cena pela imagem de referência. Sem JavaScript, o `<noscript>` também mostra a imagem.
 
 ### Formulário
 
@@ -88,9 +93,10 @@ O formulário valida nome e e-mail no navegador e exibe uma confirmação local.
 
 - Cores, raios, fontes e espaçamentos: tokens no topo de `style.css` (`:root`).
 - Textos e seções: `index.html`.
-- Animações e cena: `main.js`.
-- Dimensões e materiais do painel: função `createPanel()` em `main.js`.
-- Ajustes de câmera e enquadramento: `resize()` e `camera` em `initScene()`.
+- Interface e animações: `main.js`.
+- Cena 3D: `scene.js`; fallback: `scene-fallback.js`.
+- Dimensões e materiais do painel: função `createPanel()` em `scene.js`.
+- Ajustes de câmera e enquadramento: `resize()` e `camera` em `initScene()` de `scene.js`.
 
 ## Acessibilidade
 
@@ -115,8 +121,13 @@ Checagem de sintaxe do módulo:
 
 ```bash
 cd ~/demos/site-animado
-cp main.js /data/data/com.termux/files/usr/tmp/opencode/main.mjs
-node --check /data/data/com.termux/files/usr/tmp/opencode/main.mjs
+TMP=/data/data/com.termux/files/usr/tmp/opencode
+cp main.js "$TMP/main.mjs"
+cp scene.js "$TMP/scene.mjs"
+cp scene-fallback.js "$TMP/scene-fallback.mjs"
+node --check "$TMP/main.mjs"
+node --check "$TMP/scene.mjs"
+node --check "$TMP/scene-fallback.mjs"
 ```
 
 O projeto não possui suíte de testes automatizados. A inspeção visual e o teste de interação devem ser feitos no navegador.
@@ -140,7 +151,7 @@ MIT. Veja `LICENSE`.
 **Photovoltaic panel at the National Solar Energy Center in Israel** — David Shankbone, Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 - Fonte: <https://commons.wikimedia.org/wiki/File:Photovoltaic_panel_at_the_National_Solar_Energy_Center_in_Israel.jpg>
-- Cópia local: `assets/reference/solar-panel.jpg` (960 × 1281), redimensionada a partir do original (2504 × 3340). Nenhum outro tratamento foi aplicado; a composição visual é feita via CSS.
+- Cópia local: `assets/reference/solar-panel.jpg` (800 × 1067, JPEG progressivo), redimensionada a partir do original (2504 × 3340). Nenhum outro tratamento foi aplicado; a composição visual é feita via CSS.
 - Usada na seção Projeto e como fallback da cena 3D.
 
 ### Fontes
